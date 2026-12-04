@@ -1,479 +1,365 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1042B0">
+  <meta name="description" content="Portfolio d'Amen Allah Ben Zaied, élève ingénieur en informatique spécialisé en Cloud et DevOps, à la recherche d'un stage PFE en Cloud ou DevOps à partir de février 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amen Allah Ben Zaied — Cloud & DevOps">
+  <meta property="og:description" content="Portfolio Cloud & DevOps : projets AWS, Terraform, CI/CD et observabilité.">
   <title>Amen Allah Ben Zaied — Cloud & DevOps</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231042B0'/%3E%3Ctext x='50%25' y='52%25' font-family='Arial' font-size='27' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'%3EAB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #F8FAFF; --bg2: #EEF3FF; --surface: #FFFFFF;
-      --border: #D4E0F5; --blue: #1A56DB; --blue-dark: #1042B0;
-      --blue-light: #EBF1FF; --blue-mid: #4B7BEC;
-      --text: #111827; --muted: #6B7280;
-      --font-head: 'Space Grotesk', sans-serif;
-      --font-body: 'Inter', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#F8FAFF;--bg2:#EEF3FF;--surface:#fff;--border:#D4E0F5;--blue:#1A56DB;--blue-dark:#1042B0;--blue-light:#EBF1FF;--blue-mid:#4B7BEC;--text:#111827;--muted:#6B7280;--font-head:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace}
+    html{scroll-behavior:smooth;scroll-padding-top:1rem}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+    a:focus-visible,button:focus-visible{outline:3px solid #F59E0B;outline-offset:3px}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:230px;height:100vh;background:var(--blue-dark);display:flex;flex-direction:column;padding:2rem 1.4rem;z-index:100}
+    .sidebar-logo{font-family:var(--font-head);font-weight:700;font-size:1rem;color:#fff;margin-bottom:.2rem;line-height:1.3}
+    .sidebar-sub{font-family:var(--font-mono);font-size:.62rem;color:#93C5FD;letter-spacing:.05em;margin-bottom:2.5rem}
+    .nav{display:flex;flex-direction:column;gap:.2rem;flex:1}
+    .nav a{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:7px;text-decoration:none;font-size:.83rem;color:#BFDBFE;font-weight:500;transition:background .15s,color .15s}
+    .nav a:hover,.nav a.active{background:rgba(255,255,255,.12);color:#fff}
+    .nav .icon{font-size:.95rem;width:1.1rem;text-align:center}
+    .sidebar-contact{border-top:1px solid rgba(255,255,255,.15);padding-top:1.2rem;display:flex;flex-direction:column;gap:.55rem}
+    .sidebar-contact a{display:flex;align-items:center;gap:.45rem;font-size:.68rem;color:#93C5FD;text-decoration:none;font-family:var(--font-mono);transition:color .15s;overflow-wrap:anywhere}
+    .sidebar-contact a:hover{color:#fff}
+    .main{margin-left:230px}
+    section{padding:5rem 4rem;border-bottom:1px solid var(--border)}
+    .section-label{font-family:var(--font-mono);font-size:.68rem;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+    .section-title{font-family:var(--font-head);font-size:1.9rem;font-weight:700;color:var(--text);margin-bottom:2rem;line-height:1.2}
+    #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 60%,#EBF1FF 100%);border-bottom:1px solid var(--border)}
+    #hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:48px 48px;opacity:.5;pointer-events:none}
+    .hero-inner{display:flex;align-items:center;justify-content:space-between;gap:3rem;position:relative}
+    .hero-left{flex:1}.hero-right{flex-shrink:0}
+    .hero-photo{width:180px;height:180px;object-fit:cover;object-position:center top;border-radius:50%;border:4px solid var(--blue);box-shadow:0 8px 32px rgba(26,86,219,.18);display:block}
+    .hero-eyebrow{font-family:var(--font-mono);font-size:.75rem;color:var(--blue);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+    .hero-eyebrow::before{content:'';display:inline-block;width:28px;height:2px;background:var(--blue)}
+    .hero-name{font-family:var(--font-head);font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:700;color:var(--text);line-height:1.1;margin-bottom:.7rem}
+    .hero-name .accent{color:var(--blue)}
+    .hero-role{font-family:var(--font-head);font-size:1.08rem;color:var(--muted);font-weight:400;margin-bottom:.75rem}
+    .hero-summary{font-size:.9rem;color:var(--muted);line-height:1.75;max-width:620px;margin-bottom:1.5rem}
+    .availability{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .7rem;border:1px solid #BFDBFE;background:var(--blue-light);border-radius:7px;color:var(--blue-dark);font-size:.76rem;font-weight:600;margin-bottom:1.5rem}
+    .availability::before{content:'';width:7px;height:7px;border-radius:50%;background:#16A34A}
+    .hero-cta{display:flex;gap:.75rem;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.65rem 1.15rem;border-radius:8px;font-family:var(--font-body);font-size:.84rem;font-weight:600;text-decoration:none;transition:all .15s;cursor:pointer;border:1px solid transparent}
+    .btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px)}
+    .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+    .btn-small{padding:.5rem .75rem;font-size:.75rem}
+    #about{background:var(--surface)}
+    .about-grid{max-width:800px}
+    .about-text p{font-size:.92rem;color:var(--muted);line-height:1.85;margin-bottom:1rem}
+    .about-text p strong{color:var(--text)}
+    #experience{background:var(--bg)}
+    .timeline{display:flex;flex-direction:column;max-width:800px}
+    .timeline-item{display:grid;grid-template-columns:110px 1px 1fr;gap:0 1.5rem}
+    .timeline-date{font-family:var(--font-mono);font-size:.68rem;color:var(--muted);text-align:right;padding-top:.3rem;line-height:1.5}
+    .timeline-line{display:flex;flex-direction:column;align-items:center}
+    .timeline-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--bg);outline:1.5px solid var(--blue);flex-shrink:0;margin-top:.3rem}
+    .timeline-vline{flex:1;width:1px;background:var(--border);margin-top:4px}
+    .timeline-item:last-child .timeline-vline{display:none}
+    .timeline-body{padding-bottom:2.5rem}
+    .timeline-title{font-family:var(--font-head);font-size:1rem;font-weight:600;color:var(--text);margin-bottom:.15rem}
+    .timeline-org{font-size:.78rem;color:var(--blue);font-family:var(--font-mono);margin-bottom:.6rem}
+    .timeline-desc{font-size:.82rem;color:var(--muted);line-height:1.75}
+    .timeline-desc li{list-style:none;padding-left:1rem;position:relative;margin-bottom:.35rem}
+    .timeline-desc li::before{content:'›';position:absolute;left:0;color:var(--blue);font-weight:700}
+    #projects{background:var(--surface)}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.2rem}
+    .project-card{background:var(--bg);border:1.5px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+    .project-card:hover{border-color:var(--blue);box-shadow:0 4px 24px rgba(26,86,219,.09);transform:translateY(-2px)}
+    .project-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.75rem}
+    .project-icon{width:38px;height:38px;border-radius:9px;background:var(--blue-light);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    .project-date{font-family:var(--font-mono);font-size:.65rem;color:var(--muted)}
+    .project-title{font-family:var(--font-head);font-size:1rem;font-weight:600;color:var(--text);margin-bottom:.55rem}
+    .project-desc{font-size:.81rem;color:var(--muted);line-height:1.72;margin-bottom:1rem}
+    .project-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.15rem}
+    .tag{font-family:var(--font-mono);font-size:.61rem;padding:.22rem .5rem;border-radius:4px;background:var(--blue-light);color:var(--blue-dark);border:1px solid var(--border);font-weight:500}
+    .project-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:auto}
+    #skills{background:var(--bg)}
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.1rem}
+    .skill-group{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:border-color .2s}
+    .skill-group:hover{border-color:var(--blue-mid)}
+    .skill-group-title{font-family:var(--font-head);font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem}
+    .skill-group-title .dot{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+    .skill-pills{display:flex;flex-wrap:wrap;gap:.35rem}
+    .pill{font-family:var(--font-mono);font-size:.66rem;padding:.28rem .6rem;border-radius:5px;background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+    #education{background:var(--surface)}
+    #languages{background:var(--bg)}
+    .lang-grid{display:flex;flex-direction:column;gap:1.2rem;max-width:460px}
+    .lang-header{display:flex;justify-content:space-between;margin-bottom:.4rem}
+    .lang-name{font-family:var(--font-head);font-size:.88rem;font-weight:600;color:var(--text)}
+    .lang-level{font-family:var(--font-mono);font-size:.7rem;color:var(--muted)}
+    .lang-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+    .lang-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-mid));border-radius:2px}
+    #contact{background:var(--surface);border-bottom:none}
+    .contact-inner{background:linear-gradient(135deg,var(--blue-dark),var(--blue));border-radius:18px;padding:3rem;max-width:650px;text-align:center}
+    .contact-inner .section-label{color:#93C5FD}
+    .contact-inner .section-title{color:#fff;margin-bottom:1rem}
+    .contact-inner p{color:#BFDBFE;font-size:.9rem;line-height:1.7;margin-bottom:1.5rem}
+    .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem}
+    .btn-white{background:#fff;color:var(--blue-dark)}.btn-white:hover{background:var(--blue-light)}
+    .btn-outline-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+    .footer{margin-left:230px;padding:1.4rem 4rem;text-align:center;font-family:var(--font-mono);font-size:.65rem;color:var(--muted);border-top:1px solid var(--border);background:var(--bg)}
+    .mobile-header{display:none}
+    @media(max-width:900px){
+      .sidebar{display:none}.main,.footer{margin-left:0}
+      .mobile-header{display:flex;position:sticky;top:0;z-index:150;background:var(--blue-dark);color:#fff;padding:.8rem 1rem;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+      .mobile-brand{font-family:var(--font-head);font-weight:700;font-size:.9rem}
+      .mobile-menu-button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:7px;padding:.45rem .7rem;font:inherit;font-size:.8rem;cursor:pointer}
+      .mobile-nav{display:none;background:var(--blue-dark);padding:0 1rem .8rem;position:sticky;top:48px;z-index:149}
+      .mobile-nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+      .mobile-nav a{color:#DBEAFE;text-decoration:none;padding:.55rem .6rem;border-radius:6px;font-size:.8rem}
+      .mobile-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+      section{padding:3.5rem 1.5rem}
+      #hero{padding:3.5rem 1.5rem;min-height:auto}
+      .hero-inner{flex-direction:column-reverse;align-items:flex-start;gap:1.5rem}
+      .hero-photo{width:125px;height:125px}
+      .section-title{font-size:1.55rem}
+      .contact-inner{padding:2rem 1.25rem}
+      .footer{padding:1.2rem}
     }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--font-body); background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
-
-    /* Layout */
-    .layout { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
-
-    /* Sidebar */
-    .sidebar { position: fixed; top: 0; left: 0; width: 230px; height: 100vh; background: var(--blue-dark); display: flex; flex-direction: column; padding: 2rem 1.4rem; z-index: 100; }
-    .sidebar-logo { font-family: var(--font-head); font-weight: 700; font-size: 1rem; color: #fff; margin-bottom: 0.2rem; line-height: 1.3; }
-    .sidebar-sub { font-family: var(--font-mono); font-size: 0.62rem; color: #93C5FD; letter-spacing: 0.05em; margin-bottom: 2.5rem; }
-    .nav { display: flex; flex-direction: column; gap: 0.2rem; flex: 1; }
-    .nav a { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.7rem; border-radius: 7px; text-decoration: none; font-size: 0.83rem; color: #BFDBFE; font-weight: 500; transition: background 0.15s, color 0.15s; }
-    .nav a:hover, .nav a.active { background: rgba(255,255,255,0.12); color: #fff; }
-    .nav a .icon { font-size: 0.95rem; width: 1.1rem; text-align: center; }
-    .sidebar-contact { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; }
-    .sidebar-contact a { display: flex; align-items: center; gap: 0.45rem; font-size: 0.7rem; color: #93C5FD; text-decoration: none; font-family: var(--font-mono); transition: color 0.15s; word-break: break-all; }
-    .sidebar-contact a:hover { color: #fff; }
-
-    /* Main */
-    .main { margin-left: 230px; }
-    section { padding: 5rem 4rem; border-bottom: 1px solid var(--border); }
-    .section-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--blue); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
-    .section-title { font-family: var(--font-head); font-size: 1.9rem; font-weight: 700; color: var(--text); margin-bottom: 2rem; line-height: 1.2; }
-
-    /* Hero */
-    #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem; position: relative; overflow: hidden; background: linear-gradient(135deg, #fff 60%, #EBF1FF 100%); border-bottom: 1px solid var(--border); }
-    #hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 48px 48px; opacity: 0.5; pointer-events: none; }
-    .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 3rem; position: relative; }
-    .hero-left { flex: 1; }
-    .hero-right { flex-shrink: 0; }
-    .hero-photo { width: 180px; height: 180px; object-fit: cover; object-position: center top; border-radius: 50%; border: 4px solid var(--blue); box-shadow: 0 8px 32px rgba(26,86,219,0.18); display: block; }
-    .hero-eyebrow { font-family: var(--font-mono); font-size: 0.75rem; color: var(--blue); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
-    .hero-eyebrow::before { content: ''; display: inline-block; width: 28px; height: 2px; background: var(--blue); }
-    .hero-name { font-family: var(--font-head); font-size: clamp(2.4rem, 4.5vw, 3.6rem); font-weight: 700; color: var(--text); line-height: 1.1; margin-bottom: 0.5rem; }
-    .hero-name .accent { color: var(--blue); }
-    .hero-role { font-family: var(--font-head); font-size: 1.1rem; color: var(--muted); font-weight: 400; margin-bottom: 1.8rem; }
-    .hero-role strong { color: var(--text); font-weight: 600; }
-    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-    /* Buttons */
-    .btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.65rem 1.4rem; border-radius: 8px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.15s; cursor: pointer; border: none; }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-primary:hover { background: var(--blue-dark); }
-    .btn-ghost { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
-    .btn-white { background: #fff; color: var(--blue-dark); }
-    .btn-white:hover { background: var(--blue-light); }
-    .btn-outline-white { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.4); }
-    .btn-outline-white:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
-
-    /* About */
-    #about { background: var(--surface); }
-    .about-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: start; max-width: 720px; }
-    .about-text p { font-size: 0.93rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
-    .about-text p strong { color: var(--text); }
-    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
-    .stat-card .num { font-family: var(--font-head); font-size: 1.8rem; font-weight: 700; color: var(--blue); line-height: 1; margin-bottom: 0.3rem; }
-    .stat-card .lbl { font-size: 0.75rem; color: var(--muted); font-family: var(--font-mono); line-height: 1.4; }
-
-    /* Experience */
-    #experience { background: var(--bg); }
-    .timeline { display: flex; flex-direction: column; max-width: 760px; }
-    .timeline-item { display: grid; grid-template-columns: 110px 1px 1fr; gap: 0 1.5rem; }
-    .timeline-date { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-align: right; padding-top: 0.3rem; line-height: 1.5; }
-    .timeline-line { display: flex; flex-direction: column; align-items: center; }
-    .timeline-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); border: 2px solid var(--bg); outline: 1.5px solid var(--blue); flex-shrink: 0; margin-top: 0.3rem; }
-    .timeline-vline { flex: 1; width: 1px; background: var(--border); margin-top: 4px; }
-    .timeline-item:last-child .timeline-vline { display: none; }
-    .timeline-body { padding-bottom: 2.5rem; }
-    .timeline-title { font-family: var(--font-head); font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.15rem; }
-    .timeline-org { font-size: 0.78rem; color: var(--blue); font-family: var(--font-mono); margin-bottom: 0.6rem; }
-    .timeline-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
-    .timeline-desc li { list-style: none; padding-left: 1rem; position: relative; margin-bottom: 0.3rem; }
-    .timeline-desc li::before { content: '›'; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
-
-    /* Projects */
-    #projects { background: var(--surface); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.2rem; }
-    .project-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.6rem; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
-    .project-card:hover { border-color: var(--blue); box-shadow: 0 4px 24px rgba(26,86,219,0.09); transform: translateY(-2px); }
-    .project-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; }
-    .project-icon { width: 38px; height: 38px; border-radius: 9px; background: var(--blue-light); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-    .project-date { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); }
-    .project-title { font-family: var(--font-head); font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
-    .project-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.68; margin-bottom: 1.1rem; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .tag { font-family: var(--font-mono); font-size: 0.62rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: var(--blue-light); color: var(--blue-dark); border: 1px solid var(--border); font-weight: 500; }
-
-    /* Skills */
-    #skills { background: var(--bg); }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.1rem; }
-    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; transition: border-color 0.2s; }
-    .skill-group:hover { border-color: var(--blue-mid); }
-    .skill-group-title { font-family: var(--font-head); font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
-    .skill-group-title .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .pill { font-family: var(--font-mono); font-size: 0.67rem; padding: 0.28rem 0.6rem; border-radius: 5px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); transition: color 0.15s, border-color 0.15s, background 0.15s; }
-    .skill-group:hover .pill { color: var(--blue-dark); border-color: #BFDBFE; background: var(--blue-light); }
-
-    /* Education */
-    #education { background: var(--surface); }
-
-    /* Languages */
-    #languages { background: var(--bg); }
-    .lang-grid { display: flex; flex-direction: column; gap: 1.2rem; max-width: 460px; }
-    .lang-header { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
-    .lang-name { font-family: var(--font-head); font-size: 0.88rem; font-weight: 600; color: var(--text); }
-    .lang-level { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
-    .lang-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
-    .lang-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--blue-mid)); border-radius: 2px; }
-
-    /* Contact */
-    #contact { background: var(--surface); border-bottom: none; }
-    .contact-inner { background: linear-gradient(135deg, var(--blue-dark), var(--blue)); border-radius: 18px; padding: 3rem; max-width: 600px; text-align: center; }
-    .contact-inner .section-label { color: #93C5FD; }
-    .contact-inner .section-title { color: #fff; margin-bottom: 1rem; }
-    .contact-inner p { color: #BFDBFE; font-size: 0.9rem; line-height: 1.7; margin-bottom: 2rem; }
-    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
-
-    /* Footer */
-    .footer { margin-left: 230px; padding: 1.4rem 4rem; text-align: center; font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); border-top: 1px solid var(--border); background: var(--bg); }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .sidebar { display: none; }
-      .main, .footer { margin-left: 0; }
-      section { padding: 3rem 1.5rem; }
-      #hero { padding: 4rem 1.5rem; min-height: auto; }
-      .hero-inner { flex-direction: column-reverse; align-items: flex-start; }
-      .hero-photo { width: 120px; height: 120px; }
-      .about-grid { grid-template-columns: 1fr; }
-      .section-title { font-size: 1.5rem; }
-      .contact-inner { padding: 2rem 1.5rem; }
+    @media(max-width:520px){
+      .hero-name{font-size:2.45rem}
+      .timeline-item{grid-template-columns:76px 1px 1fr;gap:0 .85rem}
+      .timeline-date{font-size:.6rem}
+      .project-card{padding:1.2rem}
+      .hero-cta .btn{width:100%}
+      .contact-links .btn{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
     }
   </style>
 </head>
 <body>
-
-<!-- SIDEBAR -->
-<div class="sidebar">
-  <div class="sidebar-logo">Amen Allah<br>Ben Zaied</div>
-  <div class="sidebar-sub">// cloud · devops · cybersécurité</div>
-  <nav class="nav">
-    <a href="#hero"       class="active"><span class="icon">⌂</span> Accueil</a>
-    <a href="#about"             ><span class="icon">○</span> Profil</a>
-    <a href="#experience"        ><span class="icon">◈</span> Expérience</a>
-    <a href="#projects"          ><span class="icon">⬡</span> Projets</a>
-    <a href="#skills"            ><span class="icon">▦</span> Compétences</a>
-    <a href="#education"         ><span class="icon">◎</span> Formation</a>
-    <a href="#languages"         ><span class="icon">◑</span> Langues</a>
-    <a href="#contact"           ><span class="icon">✉</span> Contact</a>
+  <header class="mobile-header">
+    <div class="mobile-brand">Amen Allah Ben Zaied</div>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-expanded="false" aria-controls="mobileNav">☰ Menu</button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile">
+    <a href="#hero">Accueil</a><a href="#about">Profil</a><a href="#experience">Expérience</a><a href="#projects">Projets</a>
+    <a href="#skills">Compétences</a><a href="#education">Formation</a><a href="#languages">Langues</a><a href="#contact">Contact</a>
   </nav>
-  <div class="sidebar-contact">
-    <a href="mailto:benzayedamen@gmail.com">✉ benzayedamen@gmail.com</a>
-    <a href="tel:+21694449294">☏ +216 94 449 294</a>
-    <a href="https://github.com/amen9999" target="_blank">⎇ github.com/amen9999</a>
-    <a href="#">⚲ Hammam Chatt, TN</a>
-  </div>
-</div>
 
-<!-- MAIN -->
-<div class="main">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Amen Allah<br>Ben Zaied</div>
+    <div class="sidebar-sub">// cloud · devops</div>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#hero" class="active"><span class="icon">⌂</span> Accueil</a>
+      <a href="#about"><span class="icon">○</span> Profil</a>
+      <a href="#experience"><span class="icon">◈</span> Expérience</a>
+      <a href="#projects"><span class="icon">⬡</span> Projets</a>
+      <a href="#skills"><span class="icon">▦</span> Compétences</a>
+      <a href="#education"><span class="icon">◎</span> Formation</a>
+      <a href="#languages"><span class="icon">◑</span> Langues</a>
+      <a href="#contact"><span class="icon">✉</span> Contact</a>
+    </nav>
+    <div class="sidebar-contact">
+      <a href="mailto:benzayedamen@gmail.com">✉ benzayedamen@gmail.com</a>
+      <a href="tel:+21694449294">☏ +216 94 449 294</a>
+      <a href="https://github.com/amen9999" target="_blank" rel="noopener noreferrer">⎇ github.com/amen9999</a>
+      <a href="#contact">⚲ Tunisie</a>
+    </div>
+  </aside>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-inner">
-      <div class="hero-left">
-        <div class="hero-eyebrow">Cloud · DevOps · Cybersécurité</div>
-        <h1 class="hero-name">Amen Allah<br><span class="accent">Ben Zaied</span></h1>
-        <p class="hero-role">Ingénieur Cloud</p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">Voir mes projets →</a>
-          <a href="https://github.com/amen9999" target="_blank" class="btn btn-ghost">⎇ GitHub</a>
+  <main class="main">
+    <section id="hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-eyebrow">Cloud · DevOps</div>
+          <h1 class="hero-name">Amen Allah<br><span class="accent">Ben Zaied</span></h1>
+          <p class="hero-role">Élève ingénieur en informatique — spécialisation Cloud &amp; DevOps</p>
+          <p class="hero-summary">Je conçois et déploie des environnements cloud, des pipelines CI/CD et des solutions de supervision à travers des projets pratiques avec AWS, Terraform et les outils DevOps.</p>
+          <div class="availability">À la recherche d'un stage PFE de 5 à 6 mois à partir de février 2027</div>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Voir mes projets →</a>
+            <a href="https://github.com/amen9999" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+            <a href="#contact" class="btn btn-ghost">Me contacter</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <img src="photo.jpg" alt="Photo de profil d'Amen Allah Ben Zaied" class="hero-photo" width="180" height="180">
         </div>
       </div>
-      <div class="hero-right">
-        <img src="photo.jpg" alt="Amen Allah Ben Zaied" class="hero-photo" />
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-label">// 01 — profil</div>
-    <h2 class="section-title">À propos de moi</h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>Ingénieur cloud en formation, passionné par les infrastructures cloud, le DevOps et l'automatisation.</p>
-        <p>Durant mon stage chez Dream Code, j'ai eu l'occasion de toucher à <strong>AWS et Terraform</strong> pour la première fois en conditions réelles — déployer une infrastructure, configurer CloudWatch, construire un pipeline ETL. C'était formateur et ça m'a donné envie d'aller plus loin.</p>
-        <p>En parallèle de mes cours, j'explore activement les outils DevOps — Docker, Jenkins, Prometheus, Grafana — à travers des projets académiques où j'apprends en faisant. Je suis encore en apprentissage, mais chaque projet est une occasion de comprendre comment les choses fonctionnent vraiment.</p>
-        <p>Je cherche une opportunité pour continuer à progresser dans un vrai contexte professionnel, sur des sujets <strong>cloud</strong> ou <strong>DevOps</strong>.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="section-label">// 02 — expérience</div>
-    <h2 class="section-title">Expérience professionnelle</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-date">07/2026<br>→ 10/2026</div>
-        <div class="timeline-line">
-          <div class="timeline-dot"></div>
-          <div class="timeline-vline"></div>
+    <section id="about">
+      <div class="section-label">// 01 — profil</div>
+      <h2 class="section-title">À propos de moi</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Je suis <strong>élève ingénieur en informatique à l'Université SESAME</strong>, spécialisé en Cloud et DevOps. Je m'intéresse particulièrement à l'automatisation des infrastructures, au déploiement applicatif et à la fiabilité des systèmes.</p>
+          <p>Lors de mon stage chez <strong>Dream Code</strong>, j'ai travaillé sur des sujets liés à AWS et Terraform, notamment le déploiement d'infrastructures, la supervision avec CloudWatch et la réalisation d'un pipeline ETL avec Python.</p>
+          <p>En parallèle de ma formation, je développe mes compétences à travers des projets pratiques : infrastructure AWS as Code, automatisation CI/CD, scans de sécurité, monitoring, centralisation des logs et alerting.</p>
+          <p>Je recherche un <strong>stage PFE en Cloud / DevOps</strong> à partir de février 2027, pour contribuer à des projets concrets et approfondir mes compétences au sein d'une équipe technique.</p>
         </div>
-        <div class="timeline-body">
-          <div class="timeline-title">Stagiaire Cloud Engineer</div>
-          <div class="timeline-org">Dream Code · Ariana, Tunisie</div>
-          <div class="timeline-desc">
-            <ul>
-              <li>Déploiement d'une infrastructure complète sur AWS en IaC avec Terraform : instances EC2, buckets S3, base de données RDS (PostgreSQL).</li>
-              <li>Supervision et alertes avec AWS CloudWatch pour garantir la disponibilité et les performances.</li>
-              <li>Gestion de l'état de l'infrastructure avec un backend S3, assurant reproductibilité et traçabilité.</li>
-              <li>Conception autonome d'un pipeline ETL (Python + Pandas) orchestré avec Apache Airflow sur AWS, avec chargement dans PostgreSQL et dashboards Grafana.</li>
-            </ul>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-label">// 02 — expérience</div>
+      <h2 class="section-title">Expérience professionnelle</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">07/2026<br>→ 10/2026</div>
+          <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
+          <div class="timeline-body">
+            <div class="timeline-title">Stagiaire Cloud Engineer</div>
+            <div class="timeline-org">Dream Code · Ariana, Tunisie</div>
+            <div class="timeline-desc">
+              <ul>
+                <li>Déploiement d'une infrastructure AWS avec Terraform : instances EC2, stockage S3 et base de données RDS PostgreSQL.</li>
+                <li>Mise en place de la supervision et d'alertes avec AWS CloudWatch.</li>
+                <li>Gestion de l'état Terraform avec un backend distant S3.</li>
+                <li>Conception d'un pipeline ETL avec Python et Pandas, orchestré avec Apache Airflow, avec chargement dans PostgreSQL et visualisation des données.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-label">// 03 — projets</div>
-    <h2 class="section-title">Projets académiques & personnels</h2>
-    <div class="projects-grid">
+    <section id="projects">
+      <div class="section-label">// 03 — projets</div>
+      <h2 class="section-title">Projets académiques &amp; personnels</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-card-top"><div class="project-icon" aria-hidden="true">☁️</div><div class="project-date">2026</div></div>
+          <h3 class="project-title">Infrastructure AWS avec Terraform — Gitea</h3>
+          <p class="project-desc">Provisionnement d'une infrastructure AWS avec Terraform pour héberger Gitea : réseau VPC, instance EC2, base PostgreSQL privée sur RDS, gestion des secrets avec Secrets Manager, sauvegardes S3 et alertes CloudWatch/SNS.</p>
+          <div class="project-tags">
+            <span class="tag">Terraform</span><span class="tag">AWS EC2</span><span class="tag">VPC</span><span class="tag">RDS PostgreSQL</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">Secrets Manager</span><span class="tag">CloudWatch</span><span class="tag">SNS</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/aws-infra-terraform" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
+          </div>
+        </article>
 
-      <!-- AWS Infrastructure IaC -->
-      <div class="project-card">
-        <div class="project-card-top">
-          <div class="project-icon">☁️</div>
-          <div class="project-date">2026</div>
-        </div>
-        <div class="project-title">Infrastructure AWS avec Terraform — Gitea</div>
-        <div class="project-desc">
-          Provisionnement d'une infrastructure AWS avec Terraform pour héberger Gitea :
-          réseau VPC avec base PostgreSQL privée, gestion sécurisée des secrets,
-          sauvegardes automatiques vers S3 et alertes CloudWatch/SNS.
-        </div>
-        <div class="project-tags">
-          <span class="tag">Terraform</span>
-          <span class="tag">AWS EC2</span>
-          <span class="tag">VPC</span>
-          <span class="tag">RDS PostgreSQL</span>
-          <span class="tag">S3</span>
-          <span class="tag">IAM</span>
-          <span class="tag">Secrets Manager</span>
-          <span class="tag">CloudWatch</span>
-          <span class="tag">SNS</span>
-        </div>
-      </div>
+        <article class="project-card">
+          <div class="project-card-top"><div class="project-icon" aria-hidden="true">🔄</div><div class="project-date">2026</div></div>
+          <h3 class="project-title">Achat DevOps — Pipeline CI/CD</h3>
+          <p class="project-desc">Automatisation du cycle de livraison d'une application Spring Boot avec Jenkins : build Maven, tests, analyse de code avec SonarQube, vérification des dépendances avec OWASP Dependency-Check, scan d'image avec Trivy, publication d'artefacts dans Nexus et déploiement Docker Compose.</p>
+          <div class="project-tags">
+            <span class="tag">Jenkins</span><span class="tag">Spring Boot</span><span class="tag">Maven</span><span class="tag">Docker</span><span class="tag">SonarQube</span><span class="tag">Nexus</span><span class="tag">OWASP Dependency-Check</span><span class="tag">Trivy</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/AchatDevops" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
+          </div>
+        </article>
 
-      <!-- Achat DevOps CI/CD -->
-      <div class="project-card">
-        <div class="project-card-top">
-          <div class="project-icon">🔄</div>
-          <div class="project-date">2026</div>
-        </div>
-        <div class="project-title">Achat DevOps — Chaîne CI/CD sécurisée</div>
-        <div class="project-desc">
-          Industrialisation d'une application Spring Boot avec Jenkins :
-          build et tests automatisés, analyse qualité SonarQube,
-          scans de vulnérabilités OWASP et Trivy, gestion des artefacts avec Nexus
-          et déploiement Docker Compose.
-        </div>
-        <div class="project-tags">
-          <span class="tag">Jenkins</span>
-          <span class="tag">Spring Boot</span>
-          <span class="tag">Docker</span>
-          <span class="tag">SonarQube</span>
-          <span class="tag">Nexus</span>
-          <span class="tag">OWASP</span>
-          <span class="tag">Trivy</span>
-          <span class="tag">Prometheus</span>
-          <span class="tag">Grafana</span>
-        </div>
+        <article class="project-card">
+          <div class="project-card-top"><div class="project-icon" aria-hidden="true">📊</div><div class="project-date">2026</div></div>
+          <h3 class="project-title">Centralized Observability Platform</h3>
+          <p class="project-desc">Plateforme conteneurisée de supervision et de centralisation des logs : métriques applicatives et système avec Prometheus, visualisation Grafana, logs avec Loki/Promtail et alertes email via Alertmanager. Déploiement automatisé sur AWS EC2 avec GitHub Actions, ECR et SSM.</p>
+          <div class="project-tags">
+            <span class="tag">Docker</span><span class="tag">Flask</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Loki</span><span class="tag">Promtail</span><span class="tag">Alertmanager</span><span class="tag">AWS ECR</span><span class="tag">AWS SSM</span><span class="tag">GitHub Actions</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/observability-platform" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
+          </div>
+        </article>
       </div>
+    </section>
 
-      <!-- Centralized Observability Platform -->
-      <div class="project-card">
-        <div class="project-card-top">
-          <div class="project-icon">📊</div>
-          <div class="project-date">2026</div>
-        </div>
-        <div class="project-title">Centralized Observability Platform</div>
-        <div class="project-desc">
-          Déploiement d'une plateforme de supervision et de centralisation des logs
-          avec Prometheus, Grafana et Loki, intégrant Alertmanager pour les notifications
-          email et une chaîne CI/CD GitHub Actions pour le déploiement automatisé sur AWS EC2.
-        </div>
-        <div class="project-tags">
-          <span class="tag">Docker</span>
-          <span class="tag">Flask</span>
-          <span class="tag">Prometheus</span>
-          <span class="tag">Grafana</span>
-          <span class="tag">Loki</span>
-          <span class="tag">Promtail</span>
-          <span class="tag">Alertmanager</span>
-          <span class="tag">AWS ECR</span>
-          <span class="tag">AWS SSM</span>
-          <span class="tag">GitHub Actions</span>
-        </div>
+    <section id="skills">
+      <div class="section-label">// 04 — compétences</div>
+      <h2 class="section-title">Stack technique</h2>
+      <div class="skills-grid">
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Cloud &amp; Infrastructure as Code</div><div class="skill-pills"><span class="pill">AWS EC2</span><span class="pill">AWS S3</span><span class="pill">AWS RDS</span><span class="pill">CloudWatch</span><span class="pill">Terraform</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Conteneurisation &amp; Orchestration</div><div class="skill-pills"><span class="pill">Docker</span><span class="pill">Docker Compose</span><span class="pill">Kubernetes</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> CI/CD &amp; Automatisation</div><div class="skill-pills"><span class="pill">Jenkins</span><span class="pill">GitHub Actions</span><span class="pill">SonarQube</span><span class="pill">Nexus</span><span class="pill">Bash</span><span class="pill">Python</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Supervision &amp; Monitoring</div><div class="skill-pills"><span class="pill">Prometheus</span><span class="pill">Grafana</span><span class="pill">Loki</span><span class="pill">Alertmanager</span><span class="pill">AWS CloudWatch</span><span class="pill">Apache Airflow</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Développement &amp; Backend</div><div class="skill-pills"><span class="pill">Spring Boot</span><span class="pill">Java</span><span class="pill">Python</span><span class="pill">REST API</span><span class="pill">Pandas</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Systèmes &amp; Bases de données</div><div class="skill-pills"><span class="pill">Linux</span><span class="pill">VMware</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Git</span></div></div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section id="education">
+      <div class="section-label">// 05 — formation</div>
+      <h2 class="section-title">Formation</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">10/2024<br>→ Présent</div>
+          <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
+          <div class="timeline-body"><div class="timeline-title">Cycle Ingénieur en Informatique</div><div class="timeline-org">Université SESAME · Ariana, Tunisie</div><div class="timeline-desc">Spécialité : Cloud &amp; DevOps.</div></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">09/2021<br>→ 09/2024</div>
+          <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
+          <div class="timeline-body"><div class="timeline-title">Licence en Informatique et Multimédia</div><div class="timeline-org">Université SESAME · Ariana, Tunisie</div><div class="timeline-desc">Formation en informatique, développement logiciel et bases de données.</div></div>
+        </div>
+      </div>
+    </section>
 
-    
-      
-      
+    <section id="languages">
+      <div class="section-label">// 06 — langues</div>
+      <h2 class="section-title">Langues</h2>
+      <div class="lang-grid">
+        <div><div class="lang-header"><span class="lang-name">Arabe</span><span class="lang-level">Langue maternelle</span></div><div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div></div>
+        <div><div class="lang-header"><span class="lang-name">Français</span><span class="lang-level">Niveau B2</span></div><div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div></div>
+        <div><div class="lang-header"><span class="lang-name">Anglais</span><span class="lang-level">Niveau B2</span></div><div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div></div>
+      </div>
+    </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-label">// 04 — compétences</div>
-    <h2 class="section-title">Stack technique</h2>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <div class="skill-group-title"><span class="dot"></span> Cloud &amp; Infrastructure as Code</div>
-        <div class="skill-pills">
-          <span class="pill">AWS EC2</span><span class="pill">AWS S3</span><span class="pill">AWS RDS</span>
-          <span class="pill">CloudWatch</span><span class="pill">Terraform</span>
+    <section id="contact">
+      <div class="section-label">// 07 — contact</div>
+      <h2 class="section-title">Me contacter</h2>
+      <div class="contact-inner">
+        <div class="section-label">Stage PFE · Février 2027</div>
+        <div class="section-title">Cloud &amp; DevOps</div>
+        <p>Je suis à la recherche d'un stage PFE en Cloud ou DevOps. N'hésitez pas à me contacter pour échanger sur une opportunité ou sur mes projets.</p>
+        <div class="contact-links">
+          <a href="mailto:benzayedamen@gmail.com" class="btn btn-white">✉ M'écrire</a>
+          <a href="https://github.com/amen9999" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">GitHub ↗</a>
+          <a href="tel:+21694449294" class="btn btn-outline-white">☏ Téléphone</a>
         </div>
       </div>
-      <div class="skill-group">
-        <div class="skill-group-title"><span class="dot"></span> Conteneurisation &amp; Orchestration</div>
-        <div class="skill-pills">
-          <span class="pill">Docker</span><span class="pill">Docker Compose</span><span class="pill">Kubernetes</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title"><span class="dot"></span> CI/CD &amp; Automatisation</div>
-        <div class="skill-pills">
-          <span class="pill">Jenkins</span><span class="pill">GitHub Actions</span>
-          <span class="pill">SonarQube</span><span class="pill">Nexus</span><span class="pill">Bash</span><span class="pill">Python</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title"><span class="dot"></span> Supervision &amp; Monitoring</div>
-        <div class="skill-pills">
-          <span class="pill">Prometheus</span><span class="pill">Grafana</span>
-          <span class="pill">AWS CloudWatch</span><span class="pill">Apache Airflow</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title"><span class="dot"></span> Microservices &amp; Backend</div>
-        <div class="skill-pills">
-          <span class="pill">Spring Boot</span><span class="pill">Eureka</span>
-          <span class="pill">API Gateway</span><span class="pill">REST API</span><span class="pill">Java</span><span class="pill">Python</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-title"><span class="dot"></span> Systèmes &amp; Bases de données</div>
-        <div class="skill-pills">
-          <span class="pill">Linux</span><span class="pill">VMware</span>
-          <span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Pandas</span><span class="pill">Git</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="section-label">// 05 — formation</div>
-    <h2 class="section-title">Formation</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-date">10/2024<br>→ Présent</div>
-        <div class="timeline-line">
-          <div class="timeline-dot"></div>
-          <div class="timeline-vline"></div>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-title">Cycle Ingénieur en Informatique</div>
-          <div class="timeline-org">SESAME · École Supérieure Privée des Sciences Appliquées · Ariana</div>
-          <div class="timeline-desc">Spécialité : Cloud &amp; Cybersécurité</div>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">09/2021<br>→ 09/2024</div>
-        <div class="timeline-line">
-          <div class="timeline-dot"></div>
-          <div class="timeline-vline"></div>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-title">Licence en Informatique et Multimédia</div>
-          <div class="timeline-org">SESAME · Ariana, Tunisie</div>
-          <div class="timeline-desc">Formation fondamentale en algorithmique, développement logiciel et bases de données.</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <footer class="footer">© <span id="year">2026</span> Amen Allah Ben Zaied · Portfolio Cloud &amp; DevOps</footer>
 
-  <!-- LANGUAGES -->
-  <section id="languages">
-    <div class="section-label">// 06 — langues</div>
-    <h2 class="section-title">Langues</h2>
-    <div class="lang-grid">
-      <div>
-        <div class="lang-header"><span class="lang-name">Arabe</span><span class="lang-level">Langue maternelle</span></div>
-        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
-      </div>
-      <div>
-        <div class="lang-header"><span class="lang-name">Français</span><span class="lang-level">Niveau B2</span></div>
-        <div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div>
-      </div>
-      <div>
-        <div class="lang-header"><span class="lang-name">Anglais</span><span class="lang-level">Niveau B2</span></div>
-        <div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div>
-      </div>
-    </div>
-  </section>
+  <script>
+    const menuButton = document.getElementById('mobileMenuButton');
+    const mobileNav = document.getElementById('mobileNav');
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-label">// 07 — contact</div>
-    <h2 class="section-title">Me contacter</h2>
-    <div class="contact-inner">
-      <div class="section-label">Disponibilité</div>
-      <div class="section-title">Cloud &amp; DevOps</div>
-      <p>N'hésitez pas à me contacter pour discuter d'opportunités dans les domaines du cloud, du DevOps ou de la cybersécurité.</p>
-      <div class="contact-links">
-        <a href="mailto:benzayedamen@gmail.com" class="btn btn-white">✉ M'écrire</a>
-        <a href="https://github.com/amen9999" target="_blank" class="btn btn-outline-white">⎇ GitHub</a>
-        <a href="tel:+21694449294" class="btn btn-outline-white">☏ +216 94 449 294</a>
-      </div>
-    </div>
-  </section>
-
-</div><!-- end .main -->
-
-<footer class="footer">
-  © 2026 Amen Allah Ben Zaied
-</footer>
-
-<script>
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav a');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(a => a.classList.remove('active'));
-        const active = document.querySelector(`.nav a[href="#${entry.target.id}"]`);
-        if (active) active.classList.add('active');
-      }
+    menuButton.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '✕ Fermer' : '☰ Menu';
     });
-  }, { threshold: 0.35 });
-  sections.forEach(s => observer.observe(s));
-</script>
 
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰ Menu';
+      });
+    });
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.sidebar .nav a');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => link.classList.remove('active'));
+            const activeLink = document.querySelector(`.sidebar .nav a[href="#${entry.target.id}"]`);
+            if (activeLink) activeLink.classList.add('active');
+          }
+        });
+      }, { threshold: 0.25 });
+      sections.forEach(section => observer.observe(section));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
