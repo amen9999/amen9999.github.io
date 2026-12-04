@@ -250,50 +250,92 @@
   <!-- PROJECTS -->
   <section id="projects">
     <div class="section-label">// 03 — projets</div>
-    <h2 class="section-title">Projets académiques</h2>
+    <h2 class="section-title">Projets académiques & personnels</h2>
     <div class="projects-grid">
 
+      <!-- AWS Infrastructure IaC -->
       <div class="project-card">
         <div class="project-card-top">
           <div class="project-icon">☁️</div>
           <div class="project-date">2026</div>
         </div>
-        <div class="project-title">Infrastructure AWS avec Terraform (IaC)</div>
-        <div class="project-desc">Déploiement d'une infrastructure complète sur AWS en Infrastructure as Code : instances EC2, buckets S3 et base de données RDS (PostgreSQL). Supervision avec AWS CloudWatch et gestion de l'état via backend S3.</div>
+        <div class="project-title">Infrastructure AWS avec Terraform — Gitea</div>
+        <div class="project-desc">
+          Provisionnement d'une infrastructure AWS avec Terraform pour héberger Gitea :
+          réseau VPC avec base PostgreSQL privée, gestion sécurisée des secrets,
+          sauvegardes automatiques vers S3 et alertes CloudWatch/SNS.
+        </div>
         <div class="project-tags">
-          <span class="tag">AWS EC2</span><span class="tag">AWS S3</span><span class="tag">AWS RDS</span>
-          <span class="tag">Terraform</span><span class="tag">CloudWatch</span><span class="tag">PostgreSQL</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">AWS EC2</span>
+          <span class="tag">VPC</span>
+          <span class="tag">RDS PostgreSQL</span>
+          <span class="tag">S3</span>
+          <span class="tag">IAM</span>
+          <span class="tag">Secrets Manager</span>
+          <span class="tag">CloudWatch</span>
+          <span class="tag">SNS</span>
         </div>
       </div>
-      
+
+      <!-- Achat DevOps CI/CD -->
       <div class="project-card">
         <div class="project-card-top">
           <div class="project-icon">🔄</div>
           <div class="project-date">2026</div>
         </div>
-        <div class="project-title">Pipeline CI/CD automatisé avec supervision</div>
-        <div class="project-desc">Pipeline CI/CD automatisant le cycle de vie applicatif : build, analyse qualité (SonarQube), gestion des artefacts (Nexus) et déploiement. Orchestration de 7+ services Docker Compose. Monitoring temps réel avec Prometheus et Grafana.</div>
+        <div class="project-title">Achat DevOps — Chaîne CI/CD sécurisée</div>
+        <div class="project-desc">
+          Industrialisation d'une application Spring Boot avec Jenkins :
+          build et tests automatisés, analyse qualité SonarQube,
+          scans de vulnérabilités OWASP et Trivy, gestion des artefacts avec Nexus
+          et déploiement Docker Compose.
+        </div>
         <div class="project-tags">
-          <span class="tag">Jenkins</span><span class="tag">SonarQube</span><span class="tag">Nexus</span>
-          <span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
+          <span class="tag">Jenkins</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Docker</span>
+          <span class="tag">SonarQube</span>
+          <span class="tag">Nexus</span>
+          <span class="tag">OWASP</span>
+          <span class="tag">Trivy</span>
+          <span class="tag">Prometheus</span>
+          <span class="tag">Grafana</span>
         </div>
       </div>
 
+      <!-- Centralized Observability Platform -->
       <div class="project-card">
         <div class="project-card-top">
-          <div class="project-icon">🔗</div>
-          <div class="project-date">2025</div>
+          <div class="project-icon">📊</div>
+          <div class="project-date">2026</div>
         </div>
-        <div class="project-title">Architecture Microservices avec Discovery &amp; API Gateway</div>
-        <div class="project-desc">Architecture microservices complète avec services métier indépendants, bases de données dédiées, serveur Eureka pour la découverte automatique et API Gateway centralisée. Conteneurisation complète avec Docker Compose.</div>
+        <div class="project-title">Centralized Observability Platform</div>
+        <div class="project-desc">
+          Déploiement d'une plateforme de supervision et de centralisation des logs
+          avec Prometheus, Grafana et Loki, intégrant Alertmanager pour les notifications
+          email et une chaîne CI/CD GitHub Actions pour le déploiement automatisé sur AWS EC2.
+        </div>
         <div class="project-tags">
-          <span class="tag">Spring Boot</span><span class="tag">Eureka</span><span class="tag">API Gateway</span>
-          <span class="tag">REST API</span><span class="tag">Docker</span><span class="tag">Docker Compose</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Flask</span>
+          <span class="tag">Prometheus</span>
+          <span class="tag">Grafana</span>
+          <span class="tag">Loki</span>
+          <span class="tag">Promtail</span>
+          <span class="tag">Alertmanager</span>
+          <span class="tag">AWS ECR</span>
+          <span class="tag">AWS SSM</span>
+          <span class="tag">GitHub Actions</span>
         </div>
       </div>
 
     </div>
   </section>
+
+    
+      
+      
 
   <!-- SKILLS -->
   <section id="skills">
