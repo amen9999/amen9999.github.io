@@ -196,7 +196,7 @@
       <div class="about-grid">
         <div class="about-text">
           <p>Je suis <strong>élève ingénieur en informatique à l'Université SESAME</strong>, spécialisé en Cloud et DevOps. Je m'intéresse particulièrement à l'automatisation des infrastructures, au déploiement applicatif et à la fiabilité des systèmes.</p>
-          <p>Lors de mon stage chez <strong>Dream Code</strong>, j'ai travaillé sur des sujets liés à AWS et Terraform, notamment le déploiement d'infrastructures, la supervision avec CloudWatch et la réalisation d'un pipeline ETL avec Python.</p>
+          <p>Lors de mes stages, j'ai mis en œuvre une plateforme GitOps avec Kubernetes, ArgoCD et Helm chez <strong>OpsForAll</strong>, puis déployé une infrastructure AWS avec Terraform et sa supervision CloudWatch chez <strong>Dream Code</strong>.</p>
           <p>En parallèle de ma formation, je développe mes compétences à travers des projets pratiques : infrastructure AWS as Code, automatisation CI/CD, scans de sécurité, monitoring, centralisation des logs et alerting.</p>
           <p>Je recherche un <strong>stage PFE en Cloud / DevOps</strong> à partir de février 2027, pour contribuer à des projets concrets et approfondir mes compétences au sein d'une équipe technique.</p>
         </div>
@@ -208,17 +208,31 @@
       <h2 class="section-title">Expérience professionnelle</h2>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="timeline-date">07/2026<br>→ 10/2026</div>
+          <div class="timeline-date">07/2026<br>→ 08/2026</div>
           <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
           <div class="timeline-body">
-            <div class="timeline-title">Stagiaire Cloud Engineer</div>
-            <div class="timeline-org">Dream Code · Ariana, Tunisie</div>
+            <div class="timeline-title">Stagiaire Cloud &amp; DevOps</div>
+            <div class="timeline-org">Dream Code · Tunis, Tunisie</div>
             <div class="timeline-desc">
               <ul>
                 <li>Déploiement d'une infrastructure AWS avec Terraform : instances EC2, stockage S3 et base de données RDS PostgreSQL.</li>
                 <li>Mise en place de la supervision et d'alertes avec AWS CloudWatch.</li>
-                <li>Gestion de l'état Terraform avec un backend distant S3.</li>
-                <li>Conception d'un pipeline ETL avec Python et Pandas, orchestré avec Apache Airflow, avec chargement dans PostgreSQL et visualisation des données.</li>
+                <li>Gestion de l'état Terraform avec un backend distant S3, identifiants de la base dans AWS Secrets Manager.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">07/2025<br>→ 08/2025</div>
+          <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
+          <div class="timeline-body">
+            <div class="timeline-title">Stagiaire DevOps</div>
+            <div class="timeline-org">OpsForAll</div>
+            <div class="timeline-desc">
+              <ul>
+                <li>Mise en œuvre d'une plateforme GitOps basée sur Kubernetes et ArgoCD.</li>
+                <li>Création et gestion de Helm Charts.</li>
+                <li>Administration de services conteneurisés.</li>
               </ul>
             </div>
           </div>
@@ -232,10 +246,10 @@
       <div class="projects-grid">
         <article class="project-card">
           <div class="project-card-top"><div class="project-icon" aria-hidden="true">☁️</div><div class="project-date">2026</div></div>
-          <h3 class="project-title">Infrastructure AWS avec Terraform — Gitea</h3>
-          <p class="project-desc">Provisionnement d'une infrastructure AWS avec Terraform pour héberger Gitea : réseau VPC, instance EC2, base PostgreSQL privée sur RDS, gestion des secrets avec Secrets Manager, sauvegardes S3 et alertes CloudWatch/SNS.</p>
+          <h3 class="project-title">Infrastructure AWS as Code &amp; CI/CD DevSecOps — Gitea</h3>
+          <p class="project-desc">Infrastructure AWS décrite en Terraform (29 ressources) pour héberger Gitea : VPC public/privé, EC2, PostgreSQL privé sur RDS, Secrets Manager, sauvegardes S3 chiffrées, alertes CloudWatch/SNS et administration sans SSH via SSM. Déploiement par une chaîne GitHub Actions DevSecOps : connexion OIDC sans clé stockée, analyse Checkov bloquante, plan relu dans la pull request et approbation manuelle avant l'apply.</p>
           <div class="project-tags">
-            <span class="tag">Terraform</span><span class="tag">AWS EC2</span><span class="tag">VPC</span><span class="tag">RDS PostgreSQL</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">Secrets Manager</span><span class="tag">CloudWatch</span><span class="tag">SNS</span>
+            <span class="tag">Terraform</span><span class="tag">GitHub Actions</span><span class="tag">OIDC</span><span class="tag">Checkov</span><span class="tag">AWS EC2</span><span class="tag">VPC</span><span class="tag">RDS PostgreSQL</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">Secrets Manager</span><span class="tag">CloudWatch</span><span class="tag">SSM</span>
           </div>
           <div class="project-actions">
             <a class="btn btn-primary btn-small" href="https://github.com/amen9999/aws-infra-terraform" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
@@ -272,11 +286,11 @@
       <div class="section-label">// 04 — compétences</div>
       <h2 class="section-title">Stack technique</h2>
       <div class="skills-grid">
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Cloud &amp; Infrastructure as Code</div><div class="skill-pills"><span class="pill">AWS EC2</span><span class="pill">AWS S3</span><span class="pill">AWS RDS</span><span class="pill">CloudWatch</span><span class="pill">Terraform</span></div></div>
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Conteneurisation &amp; Orchestration</div><div class="skill-pills"><span class="pill">Docker</span><span class="pill">Docker Compose</span><span class="pill">Kubernetes</span></div></div>
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> CI/CD &amp; Automatisation</div><div class="skill-pills"><span class="pill">Jenkins</span><span class="pill">GitHub Actions</span><span class="pill">SonarQube</span><span class="pill">Nexus</span><span class="pill">Bash</span><span class="pill">Python</span></div></div>
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Supervision &amp; Monitoring</div><div class="skill-pills"><span class="pill">Prometheus</span><span class="pill">Grafana</span><span class="pill">Loki</span><span class="pill">Alertmanager</span><span class="pill">AWS CloudWatch</span><span class="pill">Apache Airflow</span></div></div>
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Développement &amp; Backend</div><div class="skill-pills"><span class="pill">Spring Boot</span><span class="pill">Java</span><span class="pill">Python</span><span class="pill">REST API</span><span class="pill">Pandas</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Cloud &amp; Infrastructure as Code</div><div class="skill-pills"><span class="pill">AWS EC2</span><span class="pill">AWS S3</span><span class="pill">AWS RDS</span><span class="pill">AWS VPC</span><span class="pill">AWS IAM</span><span class="pill">Secrets Manager</span><span class="pill">CloudWatch</span><span class="pill">Terraform</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Conteneurisation &amp; Orchestration</div><div class="skill-pills"><span class="pill">Docker</span><span class="pill">Docker Compose</span><span class="pill">Kubernetes</span><span class="pill">Helm</span><span class="pill">ArgoCD</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> CI/CD &amp; Automatisation</div><div class="skill-pills"><span class="pill">Jenkins</span><span class="pill">GitHub Actions</span><span class="pill">SonarQube</span><span class="pill">Nexus</span><span class="pill">Checkov</span><span class="pill">TFLint</span><span class="pill">Trivy</span><span class="pill">Bash</span><span class="pill">Python</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Supervision &amp; Monitoring</div><div class="skill-pills"><span class="pill">Prometheus</span><span class="pill">Grafana</span><span class="pill">Loki</span><span class="pill">Alertmanager</span><span class="pill">AWS CloudWatch</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Développement &amp; Backend</div><div class="skill-pills"><span class="pill">Spring Boot</span><span class="pill">Java</span><span class="pill">Python</span><span class="pill">REST API</span></div></div>
         <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Systèmes &amp; Bases de données</div><div class="skill-pills"><span class="pill">Linux</span><span class="pill">VMware</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Git</span></div></div>
       </div>
     </section>
@@ -288,7 +302,7 @@
         <div class="timeline-item">
           <div class="timeline-date">10/2024<br>→ Présent</div>
           <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
-          <div class="timeline-body"><div class="timeline-title">Cycle Ingénieur en Informatique</div><div class="timeline-org">Université SESAME · Ariana, Tunisie</div><div class="timeline-desc">Spécialité : Cloud &amp; DevOps.</div></div>
+          <div class="timeline-body"><div class="timeline-title">Cycle Ingénieur en Informatique</div><div class="timeline-org">Université SESAME · Ariana, Tunisie</div><div class="timeline-desc">Spécialité : Cloud &amp; Cybersécurité.</div></div>
         </div>
         <div class="timeline-item">
           <div class="timeline-date">09/2021<br>→ 09/2024</div>
