@@ -258,7 +258,7 @@
         <article class="project-card">
           <div class="project-card-top"><div class="project-icon" aria-hidden="true">☁️</div><div class="project-date">2026</div></div>
           <h3 class="project-title">Infrastructure AWS as Code &amp; CI/CD DevSecOps — Gitea</h3>
-          <p class="project-desc">Infrastructure AWS décrite en Terraform (29 ressources) pour héberger Gitea : VPC public/privé, EC2, PostgreSQL privé sur RDS, Secrets Manager, sauvegardes S3 chiffrées, alertes CloudWatch/SNS et administration sans SSH via SSM. Déploiement par une chaîne GitHub Actions DevSecOps : connexion OIDC sans clé stockée, analyse Checkov bloquante, plan relu dans la pull request et approbation manuelle avant l'apply.</p>
+          <p class="project-desc">Infrastructure AWS décrite en Terraform (31 ressources) pour héberger Gitea en HTTPS : VPC public/privé, EC2, PostgreSQL privé sur RDS, Secrets Manager, sauvegardes quotidiennes des fichiers (S3 chiffré) et de la base (RDS), alertes CloudWatch/SNS et administration sans SSH via SSM. Déploiement par une chaîne GitHub Actions DevSecOps : connexion OIDC sans clé stockée, analyse Checkov bloquante, plan relu dans la pull request et approbation manuelle avant l'apply.</p>
           <div class="project-tags">
             <span class="tag">Terraform</span><span class="tag">GitHub Actions</span><span class="tag">OIDC</span><span class="tag">Checkov</span><span class="tag">AWS EC2</span><span class="tag">VPC</span><span class="tag">RDS PostgreSQL</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">Secrets Manager</span><span class="tag">CloudWatch</span><span class="tag">SSM</span>
           </div>
@@ -282,9 +282,9 @@
         <article class="project-card">
           <div class="project-card-top"><div class="project-icon" aria-hidden="true">📊</div><div class="project-date">2026</div></div>
           <h3 class="project-title">Centralized Observability Platform</h3>
-          <p class="project-desc">Plateforme conteneurisée de supervision et de centralisation des logs : métriques applicatives et système avec Prometheus, visualisation Grafana, logs avec Loki/Promtail et alertes email via Alertmanager. Déploiement automatisé sur AWS EC2 avec GitHub Actions, ECR et SSM.</p>
+          <p class="project-desc">Plateforme conteneurisée de supervision et de centralisation des logs : métriques applicatives et système avec Prometheus, visualisation Grafana, logs avec Loki et Grafana Alloy, alertes email via Alertmanager. GitHub Actions teste l'application et les règles d'alerte à chaque push ; le déploiement sur AWS EC2 (ECR, SSM) se lance à la main.</p>
           <div class="project-tags">
-            <span class="tag">Docker</span><span class="tag">Flask</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Loki</span><span class="tag">Promtail</span><span class="tag">Alertmanager</span><span class="tag">AWS ECR</span><span class="tag">AWS SSM</span><span class="tag">GitHub Actions</span>
+            <span class="tag">Docker</span><span class="tag">Flask</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Loki</span><span class="tag">Grafana Alloy</span><span class="tag">Alertmanager</span><span class="tag">AWS ECR</span><span class="tag">AWS SSM</span><span class="tag">GitHub Actions</span>
           </div>
           <div class="project-actions">
             <a class="btn btn-primary btn-small" href="https://github.com/amen9999/observability-platform" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
