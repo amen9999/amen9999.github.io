@@ -245,6 +245,17 @@
       <h2 class="section-title">Projets académiques &amp; personnels</h2>
       <div class="projects-grid">
         <article class="project-card">
+          <div class="project-card-top"><div class="project-icon" aria-hidden="true">⎈</div><div class="project-date">2026</div></div>
+          <h3 class="project-title">Plateforme GitOps ERPNext — Kubernetes &amp; ArgoCD</h3>
+          <p class="project-desc">Déploiement continu d'ERPNext sur Kubernetes (K3s) avec ArgoCD et Helm : environnements dev et prod synchronisés depuis Git, image construite et testée par GitHub Actions, promotion en production par pull request, secrets chiffrés avec Sealed Secrets, sauvegardes quotidiennes et supervision Prometheus/Grafana avec alertes Discord. Projet de stage chez OpsForAll.</p>
+          <div class="project-tags">
+            <span class="tag">Kubernetes</span><span class="tag">K3s</span><span class="tag">ArgoCD</span><span class="tag">Helm</span><span class="tag">GitHub Actions</span><span class="tag">Sealed Secrets</span><span class="tag">Kustomize</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/erpnext-gitops" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
+          </div>
+        </article>
+        <article class="project-card">
           <div class="project-card-top"><div class="project-icon" aria-hidden="true">☁️</div><div class="project-date">2026</div></div>
           <h3 class="project-title">Infrastructure AWS as Code &amp; CI/CD DevSecOps — Gitea</h3>
           <p class="project-desc">Infrastructure AWS décrite en Terraform (29 ressources) pour héberger Gitea : VPC public/privé, EC2, PostgreSQL privé sur RDS, Secrets Manager, sauvegardes S3 chiffrées, alertes CloudWatch/SNS et administration sans SSH via SSM. Déploiement par une chaîne GitHub Actions DevSecOps : connexion OIDC sans clé stockée, analyse Checkov bloquante, plan relu dans la pull request et approbation manuelle avant l'apply.</p>
