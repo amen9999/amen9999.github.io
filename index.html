@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1042B0">
-  <meta name="description" content="Portfolio d'Amen Allah Ben Zaied, élève ingénieur en informatique spécialisé en Cloud et DevOps, à la recherche d'un stage PFE en Cloud ou DevOps à partir de février 2027.">
+  <meta name="description" content="Portfolio of Amen Allah Ben Zaied, computer engineering student specializing in Cloud and DevOps, looking for an end-of-studies internship (PFE) in Cloud or DevOps starting February 2027.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Amen Allah Ben Zaied — Cloud & DevOps">
-  <meta property="og:description" content="Portfolio Cloud & DevOps : projets AWS, Terraform, CI/CD et observabilité.">
+  <meta property="og:description" content="Cloud & DevOps portfolio: AWS, Terraform, CI/CD and observability projects.">
   <title>Amen Allah Ben Zaied — Cloud & DevOps</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231042B0'/%3E%3Ctext x='50%25' y='52%25' font-family='Arial' font-size='27' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'%3EAB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,13 +106,13 @@
     .btn-white{background:#fff;color:var(--blue-dark)}.btn-white:hover{background:var(--blue-light)}
     .btn-outline-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,.08)}
     .footer{margin-left:230px;padding:1.4rem 4rem;text-align:center;font-family:var(--font-mono);font-size:.65rem;color:var(--muted);border-top:1px solid var(--border);background:var(--bg)}
-    .mobile-header{display:none}
+    .mobile-header,.mobile-nav{display:none}
     @media(max-width:900px){
       .sidebar{display:none}.main,.footer{margin-left:0}
       .mobile-header{display:flex;position:sticky;top:0;z-index:150;background:var(--blue-dark);color:#fff;padding:.8rem 1rem;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,.12)}
       .mobile-brand{font-family:var(--font-head);font-weight:700;font-size:.9rem}
       .mobile-menu-button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:7px;padding:.45rem .7rem;font:inherit;font-size:.8rem;cursor:pointer}
-      .mobile-nav{display:none;background:var(--blue-dark);padding:0 1rem .8rem;position:sticky;top:48px;z-index:149}
+      .mobile-nav{background:var(--blue-dark);padding:0 1rem .8rem;position:sticky;top:48px;z-index:149}
       .mobile-nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
       .mobile-nav a{color:#DBEAFE;text-decoration:none;padding:.55rem .6rem;border-radius:6px;font-size:.8rem}
       .mobile-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -143,29 +143,29 @@
     <div class="mobile-brand">Amen Allah Ben Zaied</div>
     <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-expanded="false" aria-controls="mobileNav">☰ Menu</button>
   </header>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile">
-    <a href="#hero">Accueil</a><a href="#about">Profil</a><a href="#experience">Expérience</a><a href="#projects">Projets</a>
-    <a href="#skills">Compétences</a><a href="#education">Formation</a><a href="#languages">Langues</a><a href="#contact">Contact</a>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#hero">Home</a><a href="#about">Profile</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+    <a href="#skills">Skills</a><a href="#education">Education</a><a href="#languages">Languages</a><a href="#contact">Contact</a>
   </nav>
 
   <aside class="sidebar">
     <div class="sidebar-logo">Amen Allah<br>Ben Zaied</div>
     <div class="sidebar-sub">// cloud · devops</div>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="#hero" class="active"><span class="icon">⌂</span> Accueil</a>
-      <a href="#about"><span class="icon">○</span> Profil</a>
-      <a href="#experience"><span class="icon">◈</span> Expérience</a>
-      <a href="#projects"><span class="icon">⬡</span> Projets</a>
-      <a href="#skills"><span class="icon">▦</span> Compétences</a>
-      <a href="#education"><span class="icon">◎</span> Formation</a>
-      <a href="#languages"><span class="icon">◑</span> Langues</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#hero" class="active"><span class="icon">⌂</span> Home</a>
+      <a href="#about"><span class="icon">○</span> Profile</a>
+      <a href="#experience"><span class="icon">◈</span> Experience</a>
+      <a href="#projects"><span class="icon">⬡</span> Projects</a>
+      <a href="#skills"><span class="icon">▦</span> Skills</a>
+      <a href="#education"><span class="icon">◎</span> Education</a>
+      <a href="#languages"><span class="icon">◑</span> Languages</a>
       <a href="#contact"><span class="icon">✉</span> Contact</a>
     </nav>
     <div class="sidebar-contact">
       <a href="mailto:benzayedamen@gmail.com">✉ benzayedamen@gmail.com</a>
       <a href="tel:+21694449294">☏ +216 94 449 294</a>
       <a href="https://github.com/amen9999" target="_blank" rel="noopener noreferrer">⎇ github.com/amen9999</a>
-      <a href="#contact">⚲ Tunisie</a>
+      <a href="#contact">⚲ Tunisia</a>
     </div>
   </aside>
 
@@ -175,49 +175,49 @@
         <div class="hero-left">
           <div class="hero-eyebrow">Cloud · DevOps</div>
           <h1 class="hero-name">Amen Allah<br><span class="accent">Ben Zaied</span></h1>
-          <p class="hero-role">Élève ingénieur en informatique — spécialisation Cloud &amp; DevOps</p>
-          <p class="hero-summary">Je conçois et déploie des environnements cloud, des pipelines CI/CD et des solutions de supervision à travers des projets pratiques avec AWS, Terraform et les outils DevOps.</p>
-          <div class="availability">À la recherche d'un stage PFE de 5 à 6 mois à partir de février 2027</div>
+          <p class="hero-role">Computer engineering student — specializing in Cloud &amp; DevOps</p>
+          <p class="hero-summary">I design and deploy cloud environments, CI/CD pipelines and monitoring solutions through hands-on projects with AWS, Terraform and DevOps tools.</p>
+          <div class="availability">Looking for a 5 to 6 month end-of-studies internship (PFE) starting February 2027</div>
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">Voir mes projets →</a>
+            <a href="#projects" class="btn btn-primary">View my projects →</a>
             <a href="https://github.com/amen9999" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
-            <a href="#contact" class="btn btn-ghost">Me contacter</a>
+            <a href="#contact" class="btn btn-ghost">Contact me</a>
           </div>
         </div>
         <div class="hero-right">
-          <img src="photo.jpg" alt="Photo de profil d'Amen Allah Ben Zaied" class="hero-photo" width="180" height="180">
+          <img src="photo.jpg" alt="Profile photo of Amen Allah Ben Zaied" class="hero-photo" width="180" height="180">
         </div>
       </div>
     </section>
 
     <section id="about">
-      <div class="section-label">// 01 — profil</div>
-      <h2 class="section-title">À propos de moi</h2>
+      <div class="section-label">// 01 — profile</div>
+      <h2 class="section-title">About me</h2>
       <div class="about-grid">
         <div class="about-text">
-          <p>Je suis <strong>élève ingénieur en informatique à l'Université SESAME</strong>, spécialisé en Cloud et DevOps. Je m'intéresse particulièrement à l'automatisation des infrastructures, au déploiement applicatif et à la fiabilité des systèmes.</p>
-          <p>Lors de mes stages, j'ai mis en œuvre une plateforme GitOps avec Kubernetes, ArgoCD et Helm chez <strong>OpsForAll</strong>, puis déployé une infrastructure AWS avec Terraform et sa supervision CloudWatch chez <strong>Dream Code</strong>.</p>
-          <p>En parallèle de ma formation, je développe mes compétences à travers des projets pratiques : infrastructure AWS as Code, automatisation CI/CD, scans de sécurité, monitoring, centralisation des logs et alerting.</p>
-          <p>Je recherche un <strong>stage PFE en Cloud / DevOps</strong> à partir de février 2027, pour contribuer à des projets concrets et approfondir mes compétences au sein d'une équipe technique.</p>
+          <p>I am a <strong>computer engineering student at SESAME University</strong>, specializing in Cloud and DevOps. I am particularly interested in infrastructure automation, application deployment and system reliability.</p>
+          <p>During my internships, I set up a GitOps platform with Kubernetes, ArgoCD and Helm at <strong>OpsForAll</strong>, then deployed an AWS infrastructure with Terraform and its CloudWatch monitoring at <strong>Dream Code</strong>.</p>
+          <p>Alongside my studies, I build my skills through hands-on projects: AWS infrastructure as code, CI/CD automation, security scans, monitoring, log centralization and alerting.</p>
+          <p>I am looking for an <strong>end-of-studies internship (PFE) in Cloud / DevOps</strong> starting February 2027, to contribute to real projects and deepen my skills within a technical team.</p>
         </div>
       </div>
     </section>
 
     <section id="experience">
-      <div class="section-label">// 02 — expérience</div>
-      <h2 class="section-title">Expérience professionnelle</h2>
+      <div class="section-label">// 02 — experience</div>
+      <h2 class="section-title">Work experience</h2>
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-date">07/2026<br>→ 08/2026</div>
           <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
           <div class="timeline-body">
-            <div class="timeline-title">Stagiaire Cloud &amp; DevOps</div>
-            <div class="timeline-org">Dream Code · Tunis, Tunisie</div>
+            <div class="timeline-title">Cloud &amp; DevOps Intern</div>
+            <div class="timeline-org">Dream Code · Tunis, Tunisia</div>
             <div class="timeline-desc">
               <ul>
-                <li>Déploiement d'une infrastructure AWS avec Terraform : instances EC2, stockage S3 et base de données RDS PostgreSQL.</li>
-                <li>Mise en place de la supervision et d'alertes avec AWS CloudWatch.</li>
-                <li>Gestion de l'état Terraform avec un backend distant S3, identifiants de la base dans AWS Secrets Manager.</li>
+                <li>Deployed an AWS infrastructure with Terraform: EC2 instances, S3 storage and an RDS PostgreSQL database.</li>
+                <li>Set up monitoring and alerts with AWS CloudWatch.</li>
+                <li>Managed the Terraform state with a remote S3 backend, and the database credentials with AWS Secrets Manager.</li>
               </ul>
             </div>
           </div>
@@ -226,13 +226,13 @@
           <div class="timeline-date">07/2025<br>→ 08/2025</div>
           <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
           <div class="timeline-body">
-            <div class="timeline-title">Stagiaire DevOps</div>
+            <div class="timeline-title">DevOps Intern</div>
             <div class="timeline-org">OpsForAll</div>
             <div class="timeline-desc">
               <ul>
-                <li>Mise en œuvre d'une plateforme GitOps basée sur Kubernetes et ArgoCD.</li>
-                <li>Création et gestion de Helm Charts.</li>
-                <li>Administration de services conteneurisés.</li>
+                <li>Set up a GitOps platform based on Kubernetes and ArgoCD.</li>
+                <li>Created and managed Helm charts.</li>
+                <li>Administered containerized services.</li>
               </ul>
             </div>
           </div>
@@ -241,115 +241,115 @@
     </section>
 
     <section id="projects">
-      <div class="section-label">// 03 — projets</div>
-      <h2 class="section-title">Projets académiques &amp; personnels</h2>
+      <div class="section-label">// 03 — projects</div>
+      <h2 class="section-title">Academic &amp; personal projects</h2>
       <div class="projects-grid">
         <article class="project-card">
           <div class="project-card-top"><div class="project-icon" aria-hidden="true">⎈</div><div class="project-date">2026</div></div>
-          <h3 class="project-title">Plateforme GitOps ERPNext — Kubernetes &amp; ArgoCD</h3>
-          <p class="project-desc">Déploiement continu d'ERPNext sur Kubernetes (K3s) avec ArgoCD et Helm : environnements dev et prod synchronisés depuis Git, image construite et testée par GitHub Actions, promotion en production par pull request, secrets chiffrés avec Sealed Secrets, sauvegardes quotidiennes et supervision Prometheus/Grafana avec alertes Discord. Projet de stage chez OpsForAll.</p>
+          <h3 class="project-title">ERPNext GitOps Platform — Kubernetes &amp; ArgoCD</h3>
+          <p class="project-desc">Continuous deployment of ERPNext on Kubernetes (K3s) with ArgoCD and Helm: dev and prod environments synced from Git, image built and tested by GitHub Actions, promotion to production by pull request, secrets encrypted with Sealed Secrets, daily backups, and Prometheus/Grafana monitoring with Discord alerts. Internship project at OpsForAll.</p>
           <div class="project-tags">
             <span class="tag">Kubernetes</span><span class="tag">K3s</span><span class="tag">ArgoCD</span><span class="tag">Helm</span><span class="tag">GitHub Actions</span><span class="tag">Sealed Secrets</span><span class="tag">Kustomize</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
           </div>
           <div class="project-actions">
-            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/erpnext-gitops" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
+            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/erpnext-gitops" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
           </div>
         </article>
         <article class="project-card">
           <div class="project-card-top"><div class="project-icon" aria-hidden="true">☁️</div><div class="project-date">2026</div></div>
-          <h3 class="project-title">Infrastructure AWS as Code &amp; CI/CD DevSecOps — Gitea</h3>
-          <p class="project-desc">Infrastructure AWS décrite en Terraform (31 ressources) pour héberger Gitea en HTTPS : VPC public/privé, EC2, PostgreSQL privé sur RDS, Secrets Manager, sauvegardes quotidiennes des fichiers (S3 chiffré) et de la base (RDS), alertes CloudWatch/SNS et administration sans SSH via SSM. Déploiement par une chaîne GitHub Actions DevSecOps : connexion OIDC sans clé stockée, analyse Checkov bloquante, plan relu dans la pull request et approbation manuelle avant l'apply.</p>
+          <h3 class="project-title">AWS Infrastructure as Code &amp; DevSecOps CI/CD — Gitea</h3>
+          <p class="project-desc">AWS infrastructure described in Terraform (31 resources) to host Gitea over HTTPS: public/private VPC, EC2, private PostgreSQL on RDS, Secrets Manager, daily backups of the files (encrypted S3) and the database (RDS), CloudWatch/SNS alerts and administration without SSH through SSM. Deployed by a DevSecOps GitHub Actions pipeline: OIDC sign-in with no stored keys, blocking Checkov scan, plan reviewed in the pull request and manual approval before apply.</p>
           <div class="project-tags">
             <span class="tag">Terraform</span><span class="tag">GitHub Actions</span><span class="tag">OIDC</span><span class="tag">Checkov</span><span class="tag">AWS EC2</span><span class="tag">VPC</span><span class="tag">RDS PostgreSQL</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">Secrets Manager</span><span class="tag">CloudWatch</span><span class="tag">SSM</span>
           </div>
           <div class="project-actions">
-            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/aws-infra-terraform" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
+            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/aws-infra-terraform" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
           </div>
         </article>
 
         <article class="project-card">
           <div class="project-card-top"><div class="project-icon" aria-hidden="true">🔄</div><div class="project-date">2026</div></div>
-          <h3 class="project-title">Achat DevOps — Pipeline CI/CD</h3>
-          <p class="project-desc">Automatisation du cycle de livraison d'une application Spring Boot avec Jenkins : build Maven, tests, analyse de code avec SonarQube, vérification des dépendances avec OWASP Dependency-Check, scan d'image avec Trivy, publication d'artefacts dans Nexus et déploiement Docker Compose.</p>
+          <h3 class="project-title">Achat DevOps — CI/CD Pipeline</h3>
+          <p class="project-desc">Automated delivery of a Spring Boot application with Jenkins: Maven build, tests, code analysis with SonarQube, dependency checks with OWASP Dependency-Check, image scan with Trivy, artifact publishing to Nexus and Docker Compose deployment.</p>
           <div class="project-tags">
             <span class="tag">Jenkins</span><span class="tag">Spring Boot</span><span class="tag">Maven</span><span class="tag">Docker</span><span class="tag">SonarQube</span><span class="tag">Nexus</span><span class="tag">OWASP Dependency-Check</span><span class="tag">Trivy</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
           </div>
           <div class="project-actions">
-            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/AchatDevops" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
+            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/AchatDevops" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
           </div>
         </article>
 
         <article class="project-card">
           <div class="project-card-top"><div class="project-icon" aria-hidden="true">📊</div><div class="project-date">2026</div></div>
           <h3 class="project-title">Centralized Observability Platform</h3>
-          <p class="project-desc">Plateforme conteneurisée de supervision et de centralisation des logs : métriques applicatives et système avec Prometheus, visualisation Grafana, logs avec Loki et Grafana Alloy, alertes email via Alertmanager. GitHub Actions teste l'application et les règles d'alerte à chaque push ; le déploiement sur AWS EC2 (ECR, SSM) se lance à la main.</p>
+          <p class="project-desc">Containerized monitoring and log centralization platform: application and system metrics with Prometheus, Grafana dashboards, logs with Loki and Grafana Alloy, email alerts through Alertmanager. GitHub Actions tests the application and the alert rules on every push; deployment to AWS EC2 (ECR, SSM) is started manually.</p>
           <div class="project-tags">
             <span class="tag">Docker</span><span class="tag">Flask</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Loki</span><span class="tag">Grafana Alloy</span><span class="tag">Alertmanager</span><span class="tag">AWS ECR</span><span class="tag">AWS SSM</span><span class="tag">GitHub Actions</span>
           </div>
           <div class="project-actions">
-            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/observability-platform" target="_blank" rel="noopener noreferrer">Voir sur GitHub ↗</a>
+            <a class="btn btn-primary btn-small" href="https://github.com/amen9999/observability-platform" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
           </div>
         </article>
       </div>
     </section>
 
     <section id="skills">
-      <div class="section-label">// 04 — compétences</div>
-      <h2 class="section-title">Stack technique</h2>
+      <div class="section-label">// 04 — skills</div>
+      <h2 class="section-title">Tech stack</h2>
       <div class="skills-grid">
         <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Cloud &amp; Infrastructure as Code</div><div class="skill-pills"><span class="pill">AWS EC2</span><span class="pill">AWS S3</span><span class="pill">AWS RDS</span><span class="pill">AWS VPC</span><span class="pill">AWS IAM</span><span class="pill">Secrets Manager</span><span class="pill">CloudWatch</span><span class="pill">Terraform</span></div></div>
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Conteneurisation &amp; Orchestration</div><div class="skill-pills"><span class="pill">Docker</span><span class="pill">Docker Compose</span><span class="pill">Kubernetes</span><span class="pill">Helm</span><span class="pill">ArgoCD</span></div></div>
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> CI/CD &amp; Automatisation</div><div class="skill-pills"><span class="pill">Jenkins</span><span class="pill">GitHub Actions</span><span class="pill">SonarQube</span><span class="pill">Nexus</span><span class="pill">Checkov</span><span class="pill">TFLint</span><span class="pill">Trivy</span><span class="pill">Bash</span><span class="pill">Python</span></div></div>
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Supervision &amp; Monitoring</div><div class="skill-pills"><span class="pill">Prometheus</span><span class="pill">Grafana</span><span class="pill">Loki</span><span class="pill">Alertmanager</span><span class="pill">AWS CloudWatch</span></div></div>
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Développement &amp; Backend</div><div class="skill-pills"><span class="pill">Spring Boot</span><span class="pill">Java</span><span class="pill">Python</span><span class="pill">REST API</span></div></div>
-        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Systèmes &amp; Bases de données</div><div class="skill-pills"><span class="pill">Linux</span><span class="pill">VMware</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Git</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Containerization &amp; Orchestration</div><div class="skill-pills"><span class="pill">Docker</span><span class="pill">Docker Compose</span><span class="pill">Kubernetes</span><span class="pill">Helm</span><span class="pill">ArgoCD</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> CI/CD &amp; Automation</div><div class="skill-pills"><span class="pill">Jenkins</span><span class="pill">GitHub Actions</span><span class="pill">SonarQube</span><span class="pill">Nexus</span><span class="pill">Checkov</span><span class="pill">TFLint</span><span class="pill">Trivy</span><span class="pill">Bash</span><span class="pill">Python</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Monitoring &amp; Observability</div><div class="skill-pills"><span class="pill">Prometheus</span><span class="pill">Grafana</span><span class="pill">Loki</span><span class="pill">Alertmanager</span><span class="pill">AWS CloudWatch</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Development &amp; Backend</div><div class="skill-pills"><span class="pill">Spring Boot</span><span class="pill">Java</span><span class="pill">Python</span><span class="pill">REST API</span></div></div>
+        <div class="skill-group"><div class="skill-group-title"><span class="dot"></span> Systems &amp; Databases</div><div class="skill-pills"><span class="pill">Linux</span><span class="pill">VMware</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">Git</span></div></div>
       </div>
     </section>
 
     <section id="education">
-      <div class="section-label">// 05 — formation</div>
-      <h2 class="section-title">Formation</h2>
+      <div class="section-label">// 05 — education</div>
+      <h2 class="section-title">Education</h2>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="timeline-date">10/2024<br>→ Présent</div>
+          <div class="timeline-date">10/2024<br>→ Present</div>
           <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
-          <div class="timeline-body"><div class="timeline-title">Cycle Ingénieur en Informatique</div><div class="timeline-org">Université SESAME · Ariana, Tunisie</div><div class="timeline-desc">Spécialité : Cloud &amp; Cybersécurité.</div></div>
+          <div class="timeline-body"><div class="timeline-title">Engineering Degree in Computer Science</div><div class="timeline-org">SESAME University · Ariana, Tunisia</div><div class="timeline-desc">Specialization: Cloud &amp; Cybersecurity.</div></div>
         </div>
         <div class="timeline-item">
           <div class="timeline-date">09/2021<br>→ 09/2024</div>
           <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-vline"></div></div>
-          <div class="timeline-body"><div class="timeline-title">Licence en Informatique et Multimédia</div><div class="timeline-org">Université SESAME · Ariana, Tunisie</div><div class="timeline-desc">Formation en informatique, développement logiciel et bases de données.</div></div>
+          <div class="timeline-body"><div class="timeline-title">Bachelor's Degree in Computer Science and Multimedia</div><div class="timeline-org">SESAME University · Ariana, Tunisia</div><div class="timeline-desc">Studies in computer science, software development and databases.</div></div>
         </div>
       </div>
     </section>
 
     <section id="languages">
-      <div class="section-label">// 06 — langues</div>
-      <h2 class="section-title">Langues</h2>
+      <div class="section-label">// 06 — languages</div>
+      <h2 class="section-title">Languages</h2>
       <div class="lang-grid">
-        <div><div class="lang-header"><span class="lang-name">Arabe</span><span class="lang-level">Langue maternelle</span></div><div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div></div>
-        <div><div class="lang-header"><span class="lang-name">Français</span><span class="lang-level">Niveau B2</span></div><div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div></div>
-        <div><div class="lang-header"><span class="lang-name">Anglais</span><span class="lang-level">Niveau B2</span></div><div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div></div>
+        <div><div class="lang-header"><span class="lang-name">Arabic</span><span class="lang-level">Native</span></div><div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div></div>
+        <div><div class="lang-header"><span class="lang-name">French</span><span class="lang-level">Level B2</span></div><div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div></div>
+        <div><div class="lang-header"><span class="lang-name">English</span><span class="lang-level">Level B2</span></div><div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div></div>
       </div>
     </section>
 
     <section id="contact">
       <div class="section-label">// 07 — contact</div>
-      <h2 class="section-title">Me contacter</h2>
+      <h2 class="section-title">Contact me</h2>
       <div class="contact-inner">
-        <div class="section-label">Stage PFE · Février 2027</div>
+        <div class="section-label">PFE internship · February 2027</div>
         <div class="section-title">Cloud &amp; DevOps</div>
-        <p>Je suis à la recherche d'un stage PFE en Cloud ou DevOps. N'hésitez pas à me contacter pour échanger sur une opportunité ou sur mes projets.</p>
+        <p>I am looking for an end-of-studies internship (PFE) in Cloud or DevOps. Feel free to contact me to discuss an opportunity or my projects.</p>
         <div class="contact-links">
-          <a href="mailto:benzayedamen@gmail.com" class="btn btn-white">✉ M'écrire</a>
+          <a href="mailto:benzayedamen@gmail.com" class="btn btn-white">✉ Email me</a>
           <a href="https://github.com/amen9999" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">GitHub ↗</a>
-          <a href="tel:+21694449294" class="btn btn-outline-white">☏ Téléphone</a>
+          <a href="tel:+21694449294" class="btn btn-outline-white">☏ Phone</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">© <span id="year">2026</span> Amen Allah Ben Zaied · Portfolio Cloud &amp; DevOps</footer>
+  <footer class="footer">© <span id="year">2026</span> Amen Allah Ben Zaied · Cloud &amp; DevOps Portfolio</footer>
 
   <script>
     const menuButton = document.getElementById('mobileMenuButton');
@@ -358,7 +358,7 @@
     menuButton.addEventListener('click', () => {
       const isOpen = mobileNav.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.textContent = isOpen ? '✕ Fermer' : '☰ Menu';
+      menuButton.textContent = isOpen ? '✕ Close' : '☰ Menu';
     });
 
     mobileNav.querySelectorAll('a').forEach(link => {
